@@ -41,10 +41,10 @@ SPREADS = {"One card": ("Focus",), "Three cards": ("Past", "Present", "Future")}
     # create result box
     result_text = ctk.CTkTextbox(window, wrap="word", state="disabled")
     result_text.pack(fill="both", expand=True, padx=24, pady=18)
-    # Wait for user input and respond to events such as button clicks.
+    # Wait for user input and respond to events such as button click
     window.mainloop()
 
-# Start the app when this file is run directly.
+# Start the app when this file is run directly
 if __name__ == "__main__":
     main()
 
