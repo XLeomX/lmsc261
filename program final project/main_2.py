@@ -1,6 +1,7 @@
 import csv
 import random
 from pathlib import Path
+
 import customtkinter as ctk
 
 # dictionary
@@ -10,7 +11,7 @@ deck_path = Path(__file__).with_name("cards.csv")
 with deck_path.open(encoding="utf-8-sig", newline="") as file:
     deck = list(csv.DictReader(file))
 
-print(f"Loaded {len(deck)} cards from {deck_path}")       
+print(f"Loaded {len(deck)} cards from {deck_path}")
 
 #  deck = load_deck()
 root = ctk.CTk()
@@ -36,7 +37,6 @@ submit_button.pack(anchor="w", padx=24, pady=12)
 # create result box
 result_text = ctk.CTkTextbox(root, wrap="word", state="disabled")
 result_text.pack(fill="both", expand=True, padx=24, pady=18)
-
 
 
 def display_text(reading):
@@ -65,7 +65,11 @@ def submit_button_pressed():
             orientation = random.choice(["upright", "reversed"])
 
         heading = f"{position}: {card['name']} ({orientation})"
-        meaning = card[orientation]
+        if position == "Focus":
+            meaning = card[orientation]
+        else:
+            meaning = card[f"{position.lower()}_{orientation}"]
+
         sections.append(f"{heading}\n{meaning}")
 
     display_text("\n\n".join(sections))
@@ -73,4 +77,3 @@ def submit_button_pressed():
 
 submit_button.configure(command=submit_button_pressed)
 root.mainloop()
-
